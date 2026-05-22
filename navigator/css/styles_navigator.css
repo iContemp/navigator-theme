@@ -1,6 +1,6 @@
 
 /**
- * v20260324
+ * v20260416
  * styles_navigator.css  
  * → applies global font-family and line-height, and sets the reading-panel font size.
  * → Navigator theme autolist typography 
@@ -105,6 +105,13 @@ div.dokuwiki .page {
      font-family: __logo_font__; /*Verdana*/
     color: __logo_color__; /*#ff0000*/
 }
+
+/*subtitle*/
+.claim{
+   font-family: __subtitle_font__;   /*Verdana*/
+   color: __subtitle_color__; /*#000000*/
+}
+
 
 /*see description on top for explanation of placeholders as values */
 

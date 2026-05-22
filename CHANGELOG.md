@@ -1,5 +1,10 @@
 ## Changelog
 
+### 2026-05-22
+- Added Template Style options for main subtitle (font and color).
+- Removed unnecessary Wrap‑plugin overrides, keeping Wrap fully independent from Navigator.
+- Minor stylistic refinements (ongoing work in progress).
+
 ### 2026-03-25
 - Added latest Navigatorlabels plugin (v2026-03-25 - edited URL info).
 
