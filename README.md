@@ -23,6 +23,12 @@ The theme includes the **NavigatorLabels** plugin, providing a lightweight vocab
 
 ## Installation
 
+### NOTE for Navigator updates:
+
+Please backup your tempstyles_navigator.css file if you have written style rules in there. <br>
+This file is normally empty. <br>
+You may override it after the update.
+
 ### Install via Extension Manager (Recommended)
 
 1. Go to **Admin → Extension Manager**
