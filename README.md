@@ -27,7 +27,9 @@ The theme includes the **NavigatorLabels** plugin, providing a lightweight vocab
 
 Please backup your tempstyles_navigator.css file if you have written style rules in there. <br>
 This file is normally empty. <br>
-You may override it after the update.
+You may override it after the update. <br>
+If you have changed layout colors via the configuration panel, <br>
+please backup your Navigator **styles.ini** file to bring those colors back later.
 
 ### Install via Extension Manager (Recommended)
 
