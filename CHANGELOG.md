@@ -1,5 +1,9 @@
 ## Changelog
 
+### 2026-12-03
+- Removed cofig and config/local.php from Navigator (useless)
+- Corrected path to default font styles: Atkinson-Hyperlegible. 
+
 ### 2026-05-22
 - Added Template Style options for main subtitle (font and color).
 - Removed unnecessary Wrap‑plugin overrides, keeping Wrap fully independent from Navigator.

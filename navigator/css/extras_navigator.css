@@ -1,5 +1,5 @@
 
-/*20260416*/
+/*20261203*/
 /**
     * Navigator Extras
     * 
@@ -28,6 +28,9 @@
 .dokuwiki .wrap_yellow { color: yellow; }
 .dokuwiki .wrap_orange { color: orange; }
 .dokuwiki .wrap_ored { color: orangered; }
+.dokuwiki .wrap_brown { color: brown; }
+.dokuwiki .wrap_gray { color: gray; }
+.dokuwiki .wrap_black { color: black; }
 
 /* =========================================================================
    WRAP PLUGIN TYPOGRAPHY
@@ -37,6 +40,14 @@
 
 .dokuwiki .wrap_medium   {   
    font-size: 1.7em; 
+}
+
+.dokuwiki .wrap_med1   {   
+   font-size: 1.4em; 
+}
+
+.dokuwiki .wrap_smaller   {   
+   font-size: 0.7em; 
 }
 
 
