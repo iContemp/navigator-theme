@@ -34,7 +34,7 @@ please backup your Navigator **styles.ini** file to bring those colors back late
 ### Install via Extension Manager (Recommended)
 
 1. Go to **Admin → Extension Manager**
-2. Search for **Navigator**
+2. Search for **Navigator Template** by Tony de Araujo
 3. Click **Install**
 
 DokuWiki will automatically install:
