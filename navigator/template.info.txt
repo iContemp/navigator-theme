@@ -1,7 +1,7 @@
 base     navigator
 author   Tony de Araujo
 email    navigator27@icontemp.com
-date     2026-12-05
+date     2026-12-19
 name     Navigator Template
 desc     A structured DokuWiki template focused on topic-based navigation, calm typography, and multilingual-friendly sorting. Includes an improved top bar with customizable labels and an optional admin-defined Custom Link button.
 url      https://icontemp.com/wiki/navigator/

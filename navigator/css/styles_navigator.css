@@ -1,6 +1,6 @@
 
 /**
- * v20260416
+ * v20261213
  * styles_navigator.css  
  * → applies global font-family and line-height, and sets the reading-panel font size.
  * → Navigator theme autolist typography 
@@ -33,12 +33,30 @@ body #dokuwiki__content .page p {
 }
 
 
+/* for code in <file> */
 
 .page pre.code {
     max-width: 80%;
-    /* Prevents box from looking like a horizontal line. Preserves vertical rhythm */
-    /* margin: 1.4em auto;  */
+    /* Prevents box from looking like a horizontal line. Preserves vertical rhythm */    
 }
+
+
+/* copy to clipboard */
+.dokuwiki .file,
+.dokuwiki .code {
+    .code-copy-btn {
+        opacity: 0;
+    }
+
+    &:hover,
+    &:focus {
+        .code-copy-btn {
+            opacity: 1;
+        }
+    }
+}
+
+/* -------------------- */
 
 
   /* centers the panel */

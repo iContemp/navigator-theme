@@ -8,6 +8,7 @@
  * @license  GPL 2 (http://www.gnu.org/licenses/gpl.html)
  */
 
+// Navigator patch: replace line 62 with the following if statement.
 // must be run from within DokuWiki
 if (!defined('DOKU_INC')) die();
 
@@ -58,7 +59,14 @@ if (!defined('DOKU_INC')) die();
                             <dl>
                             <?php
                             echo '<dt>' . $lang['reference'] . ':</dt>';
-                            $media_usage = ft_mediause($IMG, true);
+                            // $media_usage = ft_mediause($IMG, true);
+                            // Use the modern DokuWiki search API when available.
+                            // Fall back to the legacy function for older releases.
+                            if (class_exists('\dokuwiki\Search\MetadataSearch')) {
+                                $media_usage = (new \dokuwiki\Search\MetadataSearch())->mediause($IMG);
+                            } else {
+                             $media_usage = ft_mediause($IMG, true);
+                            }
                             if ($media_usage !== []) {
                                 foreach ($media_usage as $path) {
                                     echo '<dd>' . html_wikilink($path) . '</dd>';

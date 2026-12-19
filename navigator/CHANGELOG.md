@@ -1,5 +1,11 @@
 ## Changelog
 
+### 2026-12-19
+- Modernized Navigator to use current DokuWiki APIs while preserving compatibility with legacy installations:
+  - Added support for modern index classes, with fallback to `idx_getIndex()` for older releases.
+  - Added support for `MetadataSearch::mediause()`, with fallback to the legacy `ft_mediause()` function.
+  - Maintained compatibility with both Mort and Librarian.
+
 ### 2026-12-03
 - Removed cofig and config/local.php from Navigator (useless)
 - Corrected path to default font styles: Atkinson-Hyperlegible. 

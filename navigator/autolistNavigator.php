@@ -1,7 +1,8 @@
 <?php
 /**
  * Navigator — Auto-Index Renderer
- * v20260317a
+ * v20261210 changed indexer for Mort. Using classes (see lines 133 through 186 )
+ * Kept compatibility with Library.
  * ------------------------------------------------------------
  * Generates a namespace index on start pages using DokuWiki’s
  * page index, with sorting options and filesystem sanity checks.
@@ -25,6 +26,7 @@
 
 if (!defined('DOKU_INC')) die();
 global $INFO;
+
 
 /* -------------------------------------------------------------
  * Title normalization helper for alphabetical sorting
@@ -125,13 +127,40 @@ if (preg_match('/(?:^|&)order=oldest(?:&|$)/', $query)) {
     $order = 'alpha';
 }
 
+
+
+
 /* -------------------------------------------------------------
- * Collect pages using DokuWiki’s index
+ * Collect pages using DokuWiki's index
+ *
+ * Mort and newer releases use the FileIndex class.
+ * Library and older releases fall back to idx_getIndex().
  * ----------------------------------------------------------- */
-$allPages = idx_getIndex('page', '');
+
 $entries = [];
 
-foreach ($allPages as $id) {
+/*
+ * Select the page source according to the DokuWiki version.
+ * FileIndex is available in Mort+, while older releases
+ * provide idx_getIndex().
+ */
+if (class_exists('\dokuwiki\Search\Index\FileIndex')) {
+
+    // Mort and newer
+    $pageSource = new \dokuwiki\Search\Index\FileIndex('page');
+
+} else {
+
+    // Library and older
+    $pageSource = idx_getIndex('page', '');
+}
+
+/*
+ * Process pages from either source.
+ */
+foreach ($pageSource as $id) {
+
+    // Normalize values for consistency across implementations
     $id = trim($id);
 
     // Same namespace, but not the start page itself
@@ -142,7 +171,9 @@ foreach ($allPages as $id) {
 
         // Title for alphabetical sorting
         $title = p_get_first_heading($id);
-        if (!$title) $title = noNS($id);
+        if (!$title) {
+            $title = noNS($id);
+        }
 
         $entries[] = [
             'id'    => $id,
@@ -151,6 +182,12 @@ foreach ($allPages as $id) {
         ];
     }
 }
+
+/* ----------------------------------- END indexer */
+
+
+
+
 
 /* -------------------------------------------------------------
  * Filesystem sanity filter

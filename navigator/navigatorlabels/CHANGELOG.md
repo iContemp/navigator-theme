@@ -1,3 +1,6 @@
+2026-12-19
+  * Updated release date and contact email.
+
 2026-03-25
   * Updated URL in plugin.info.txt
 
